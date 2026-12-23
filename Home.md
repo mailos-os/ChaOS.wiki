@@ -2,6 +2,8 @@
 
 **ChaOS** (codinome **Mailos**) é um sistema operacional experimental de 64 bits, feito do zero em C e Assembly, com interface gráfica própria e tudo em português.
 
+- **Versão:** v0.1 - Compilação 0.4.2026
+
 ## O que o sistema tem
 
 - **Boot por ISO** (El Torito, sem emulação): carregador próprio em dois estágios que sobe o núcleo em modo longo (x86_64).

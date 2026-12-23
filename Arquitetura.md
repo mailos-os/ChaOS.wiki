@@ -45,8 +45,8 @@ As bibliotecas são ligadas estaticamente na compilação (artefatos `.bib` em `
 
 ## Inicialização
 
-1. A **BIOS** carrega o estágio 1 a partir da ISO (El Torito, sem emulação).
-2. O **Estágio 1** (`boot/estagio1.asm`, 512 bytes) passa o controle para o estágio 2 em `0x7E00`.
+1. A **BIOS** carrega o estágio 1 a partir da ISO (El Torito, sem emulação, com *boot information table*). A ISO também é **híbrida para USB** (MBR no system area), permitindo boot por pendrive em BIOS/Legacy.
+2. O **Estágio 1** (`boot/estagio1.asm`, 512 bytes) detecta se o estágio 2 já foi carregado pela BIOS (boot por CD/El Torito) ou, no boot por USB/HDD, carrega o restante do bootloader via INT 13h/AH=42h (LBA) usando a *boot information table*; depois passa o controle para o estágio 2 em `0x7E00`.
 3. O **Estágio 2** (`boot/estagio2.asm`):
    - habilita a linha A20 e o modo "unreal";
    - obtém o mapa de memória (INT 15h, E820) em `0x5004`;
