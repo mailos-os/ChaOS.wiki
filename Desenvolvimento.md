@@ -11,7 +11,8 @@
 
 ```bash
 make bibliotecas  # bibliotecas do sistema (.bib)
-make usuario      # apenas o espaço do usuário (build/usuario/init.bin)
+make usuario      # espaço do usuário + aplicativos .mai
+make aplicativos  # apenas os aplicativos standalone (.mai)
 make nucleo       # apenas o núcleo (build/nucleo.bin)
 make iso          # ISO inicializável (ChaOS-Mailos-v0.1.iso na raiz)
 make tudo         # compila tudo e gera a ISO
@@ -25,7 +26,7 @@ Fluxo (3 pilares):
 4. **Núcleo** (`kernel/`): compilado em `build/`, ligado em `0x100000` (`kernel/ligacao.ld`) e convertido para binário plano (sem embutir o espaço do usuário).
 5. `ferramentas/carimbar_cabecalho.py` grava o tamanho no cabeçalho do núcleo.
 6. **Bootloader**: estágio 1 e 2 montados com `nasm`.
-7. `xorriso` gera a ISO El Torito com os arquivos separados: `chaos-arranque.mailos` (boot), `chaos-nucleo.mailos` (núcleo), `chaos-interface.mailos` (espaço do usuário) e a pasta `bibliotecas/` com as bibliotecas do sistema (`.bib`).
+7. `xorriso` gera a ISO El Torito com os arquivos separados: `chaos-arranque.mailos` (boot), `chaos-nucleo.mailos` (núcleo), `chaos-interface.mailos` (espaço do usuário), a pasta `bibliotecas/` com as bibliotecas do sistema (`.bib`) e a pasta `aplicativos/` com cada app como executável separado (`.mai`).
 
 ## Execução
 
@@ -59,6 +60,7 @@ Inicia o QEMU sem janela, injeta mouse/teclado via QMP e salva capturas em `buil
 1. Criar `usuario/ui/apps/meu_app.c` implementando `aplicativo_t` (id, nome, descricao, icone, iniciar, desenhar, evento).
 2. Declarar em `usuario/ui/apps/apps.h`.
 3. Registrar em `usuario/ui/apps/registro.c`.
-4. Recompilar (`make`).
+4. (Opcional, para executável standalone) criar `usuario/launchers/meu_app.c` e adicionar o nome em `APPS` no `Makefile`.
+5. Recompilar (`make`).
 
-> Os apps rodam no espaço do usuário e acessam o núcleo apenas por syscalls (através dos shims em `usuario/`).
+> Os apps rodam no espaço do usuário e acessam o núcleo apenas por syscalls (através dos shims em `usuario/`). Cada app também pode ser empacotado como executável standalone `.mai` em `aplicativos/` na ISO.

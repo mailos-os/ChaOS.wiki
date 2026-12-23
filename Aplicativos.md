@@ -1,6 +1,15 @@
 # Aplicativos
 
-Os aplicativos ficam em `kernel/ui/apps/` e são registrados em `kernel/ui/apps/registro.c`. Cada um implementa a interface `aplicativo_t` (iniciar, desenhar, evento, encerrar).
+Os aplicativos ficam em `usuario/ui/apps/` e são registrados em `usuario/ui/apps/registro.c`. Cada um implementa a interface `aplicativo_t` (iniciar, desenhar, evento, encerrar).
+
+Cada aplicativo também é gerado como um **executável standalone separado** (extensão `.mai`) na pasta `aplicativos/` da ISO:
+
+- `aplicativos/arquivos.mai`
+- `aplicativos/configuracoes.mai`
+- `aplicativos/notas.mai`
+- `aplicativos/monitor.mai`
+
+Os launchers standalone ficam em `usuario/launchers/`. A interface principal (`chaos-interface.mailos`) continua integrando os apps no ambiente gráfico.
 
 ## Arquivos
 Explorador do sistema de arquivos (MAFS).

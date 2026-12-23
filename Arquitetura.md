@@ -112,6 +112,7 @@ Implementações próprias de texto, memória e formatação (`printf` sem depen
 - O bootloader localiza o binário pela assinatura `CUSI` e o carrega em `0x400000`; o núcleo apenas transfere o controle.
 - Contém a interface gráfica (`usuario/ui/`) e shims de acesso ao núcleo (`usuario/drivers/`, `usuario/memoria/`, `usuario/sistema_arquivos/`, `usuario/arquitetura/`, `usuario/processos/`).
 - Os shims chamam o núcleo via `int 0x80` (ver `usuario/lib/sys.h` e `compartilhado/syscalls.h`).
+- Cada aplicativo também é gerado como executável standalone separado (`.mai`) em `build/aplicativos/` e publicado na ISO em `aplicativos/` (ex.: `arquivos.mai`, `notas.mai`, `configuracoes.mai`, `monitor.mai`).
 
 ## Chamadas de sistema
 
