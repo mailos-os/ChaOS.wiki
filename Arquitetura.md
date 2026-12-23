@@ -24,7 +24,24 @@
 - **Pilar 2 — Núcleo** (`kernel/`): hardware, memória, drivers, VFS, processos e chamadas de sistema.
 - **Pilar 3 — Espaço do usuário** (`usuario/`): interface gráfica e aplicativos, compilados como binário separado (`build/usuario/init.bin`), publicado na ISO como `chaos-interface.mailos`, carregado pelo bootloader e iniciado pelo núcleo, comunicando-se **apenas por syscalls** (`int 0x80`).
 
-O núcleo e o espaço do usuário são compilados de forma livre (`-ffreestanding -nostdlib`), sem biblioteca padrão do C e sem bibliotecas externas.
+O núcleo e o espaço do usuário são compilados de forma livre (`-ffreestanding -nostdlib`), sem biblioteca padrão do C e sem bibliotecas externas. O código comum fica em **bibliotecas próprias do sistema** (empacotadas como `.bib`) e é ligado no núcleo e no espaço do usuário.
+
+## Bibliotecas do sistema (`.bib`)
+
+Bibliotecas próprias do ChaOS, empacotadas como `.bib` e distribuídas na ISO na pasta `bibliotecas/`:
+
+| Biblioteca | Arquivo (ISO) | Fonte | Função |
+|------------|---------------|-------|--------|
+| **texto** | `bibliotecas/texto.bib` | `kernel/lib/` | Manipulação de texto/memória (strings, cópia, comparação, etc.) |
+| **formatar** | `bibliotecas/formatar.bib` | `kernel/lib/` | Formatação de texto (saída formatada estilo printf) |
+| **arquitetura** | `bibliotecas/arquitetura.bib` | `kernel/arquitetura/` | GDT, IDT/ISR, PIC e temporizador (PIT) |
+| **drivers** | `bibliotecas/drivers.bib` | `kernel/drivers/` | Drivers (vídeo, teclado, mouse, RTC, serial) |
+| **memoria** | `bibliotecas/memoria.bib` | `kernel/memoria/` | Páginas físicas, monte/heap e paginação |
+| **processos** | `bibliotecas/processos.bib` | `kernel/processos/` | Processos, escalonamento e troca de contexto |
+| **sistema_arquivos** | `bibliotecas/sistema_arquivos.bib` | `kernel/sistema_arquivos/` | MAFS e VFS |
+| **syscall** | `bibliotecas/syscall.bib` | `kernel/syscall.c` | Chamadas de sistema (`int 0x80`) |
+
+As bibliotecas são ligadas estaticamente na compilação (artefatos `.bib` em `build/bibliotecas/`) e também publicadas na ISO em `bibliotecas/`.
 
 ## Inicialização
 
@@ -84,8 +101,8 @@ A estrutura entregue ao núcleo (`kernel/informacao_boot.h`) contém framebuffer
 - **RTC**: hora/data do CMOS (BCD, 12/24h).
 - **Serial COM1**: diagnóstico/depuração.
 
-### Biblioteca (`kernel/lib/`)
-Implementações próprias de texto, memória e formatação (`printf` sem dependências), compartilhadas também com o espaço do usuário.
+### Bibliotecas (`kernel/lib/`)
+Implementações próprias de texto, memória e formatação (`printf` sem dependências), compartilhadas também com o espaço do usuário. Na compilação são empacotadas como bibliotecas do sistema (`.bib`) e também ficam disponíveis na ISO em `bibliotecas/`.
 
 ## Espaço do usuário (pilar 3)
 

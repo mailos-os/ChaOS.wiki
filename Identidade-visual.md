@@ -1,10 +1,10 @@
 # Identidade visual
 
-A identidade visual do ChaOS é original. O tema padrão é **Aurora**.
+A identidade visual do ChaOS é original. O tema padrão é **Floresta**.
 
 ## Princípios
 
-- Fundo escuro profundo, texto claro e destaque azul-violeta.
+- Fundo verde profundo, texto claro e destaque em verde-menta.
 - Cantos arredondados, sombras suaves.
 - Hierarquia por espaço e tipografia.
 - Movimento discreto (cursor próprio, notificações com barra de vida, relógio).
@@ -17,31 +17,29 @@ A identidade visual do ChaOS é original. O tema padrão é **Aurora**.
 - **Ícones:** desenhados por primitivas geométricas.
 - **Cursor:** seta 12x18 com contorno escuro e preenchimento branco.
 
-## Cores do tema Aurora
+## Cores do tema Floresta
 
 | Token | Uso | Valor |
 |-------|-----|-------|
-| `fundo` | fundo geral | `#070B18` |
-| `fundo_secundario` | conteúdo de janelas | `#0E1530` |
-| `superficie` | janelas | `#121A33` |
-| `superficie_alta` | barras e painéis | `#1A2444` |
-| `borda` | contornos | `#2A3761` |
-| `texto` | texto principal | `#E8ECFF` |
-| `texto_suave` | texto secundário | `#93A0C8` |
-| `destaque` | foco e ações | `#6C8CFF` |
-| `destaque_secundario` | aurora/detalhes | `#C46CFF` |
-| `sucesso` | confirmações | `#4ADE80` |
-| `aviso` | atenção | `#FBBF24` |
-| `perigo` | fechar/erros | `#F87171` |
+| `fundo` | fundo geral | `#061410` |
+| `fundo_secundario` | conteúdo de janelas | `#0A201A` |
+| `superficie` | janelas | `#0E2820` |
+| `superficie_alta` | barras e painéis | `#14342A` |
+| `borda` | contornos | `#264E3E` |
+| `texto` | texto principal | `#E6FAF0` |
+| `texto_suave` | texto secundário | `#8CB4A0` |
+| `destaque` | foco e ações | `#50DCA0` |
+| `destaque_secundario` | detalhes/realces | `#E6DC64` |
+| `sucesso` | confirmações | `#5AE68C` |
+| `aviso` | atenção | `#F0C85A` |
+| `perigo` | fechar/erros | `#F06E6E` |
 
-## Temas
+## Tema
 
 | Tema | Caráter |
 |------|---------|
-| **Aurora** (padrão) | noite profunda com azul e violeta |
-| **Claro** | superfícies claras, texto escuro |
-| **Floresta** | verdes profundos com destaque verde-menta |
+| **Floresta** (padrão) | verdes profundos com destaque verde-menta |
 
 ## Personalização
 
-Os valores do tema padrão vêm de `configuracao/identidade.json`. `ferramentas/gerar_tema.py` converte o JSON em `build/tema_gerado.h` durante a compilação. Temas adicionais ficam em `kernel/ui/tema.c`.
+Os valores do tema padrão vêm de `configuracao/identidade.json`. `ferramentas/gerar_tema.py` converte o JSON em `build/tema_gerado.h` durante a compilação. O tema fica definido em `usuario/ui/tema.c`.

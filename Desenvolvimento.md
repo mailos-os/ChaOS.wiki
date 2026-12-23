@@ -10,20 +10,22 @@
 ## Compilação
 
 ```bash
-make usuario  # apenas o espaço do usuário (build/usuario/init.bin)
-make nucleo   # apenas o núcleo (build/nucleo.bin)
-make iso      # ISO inicializável (ChaOS-Mailos-v0.1.iso na raiz)
-make tudo     # compila tudo e gera a ISO
-make limpar   # remove build/ e a ISO
+make bibliotecas  # bibliotecas do sistema (.bib)
+make usuario      # apenas o espaço do usuário (build/usuario/init.bin)
+make nucleo       # apenas o núcleo (build/nucleo.bin)
+make iso          # ISO inicializável (ChaOS-Mailos-v0.1.iso na raiz)
+make tudo         # compila tudo e gera a ISO
+make limpar       # remove build/ e a ISO
 ```
 
 Fluxo (3 pilares):
 1. `ferramentas/gerar_tema.py` gera `build/tema_gerado.h` a partir de `configuracao/identidade.json`.
-2. **Espaço do usuário** (`usuario/`): compilado e ligado separadamente em `0x400000` (`usuario/link.ld`), gerando `build/usuario/init.bin` (carimbado com assinatura `CUSI`).
-3. **Núcleo** (`kernel/`): compilado em `build/`, ligado em `0x100000` (`kernel/ligacao.ld`) e convertido para binário plano (sem embutir o espaço do usuário).
-4. `ferramentas/carimbar_cabecalho.py` grava o tamanho no cabeçalho do núcleo.
-5. **Bootloader**: estágio 1 e 2 montados com `nasm`.
-6. `xorriso` gera a ISO El Torito com os arquivos separados: `chaos-arranque.mailos` (boot), `chaos-nucleo.mailos` (núcleo) e `chaos-interface.mailos` (espaço do usuário).
+2. **Bibliotecas do sistema**: módulos do sistema são empacotados como bibliotecas próprias (`.bib`) em `build/bibliotecas/` (ex.: `texto.bib`, `formatar.bib`, `drivers.bib`, `memoria.bib`, `processos.bib`, `sistema_arquivos.bib`, `arquitetura.bib`, `syscall.bib`) e ligados no núcleo/espaço do usuário.
+3. **Espaço do usuário** (`usuario/`): compilado e ligado separadamente em `0x400000` (`usuario/link.ld`), gerando `build/usuario/init.bin` (carimbado com assinatura `CUSI`).
+4. **Núcleo** (`kernel/`): compilado em `build/`, ligado em `0x100000` (`kernel/ligacao.ld`) e convertido para binário plano (sem embutir o espaço do usuário).
+5. `ferramentas/carimbar_cabecalho.py` grava o tamanho no cabeçalho do núcleo.
+6. **Bootloader**: estágio 1 e 2 montados com `nasm`.
+7. `xorriso` gera a ISO El Torito com os arquivos separados: `chaos-arranque.mailos` (boot), `chaos-nucleo.mailos` (núcleo), `chaos-interface.mailos` (espaço do usuário) e a pasta `bibliotecas/` com as bibliotecas do sistema (`.bib`).
 
 ## Execução
 

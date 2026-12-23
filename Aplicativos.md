@@ -5,7 +5,7 @@ Os aplicativos ficam em `kernel/ui/apps/` e são registrados em `kernel/ui/apps/
 ## Arquivos
 Explorador do sistema de arquivos (MAFS).
 
-- Mostra os arquivos reais da ISO (`chaos-arranque.mailos`, `boot.catalog`, `chaos-nucleo.mailos`, `chaos-interface.mailos`) e a pasta `/usuario`.
+- Mostra os arquivos reais da ISO (`chaos-arranque.mailos`, `boot.catalog`, `chaos-nucleo.mailos`, `chaos-interface.mailos`), a pasta `/bibliotecas` (bibliotecas do sistema `.bib`) e a pasta `/usuario`.
 - Navegação por duplo clique em pastas/arquivos; clicar na barra de caminho sobe um nível.
 - Botão **Voltar** (não aparece na raiz).
 - A partir de `/usuario`: **Nova pasta**; com um item selecionado: **Renomear**, **Mover**, **Excluir**.
@@ -23,7 +23,7 @@ Editor de texto simples.
 ## Configurações
 Ajustes do sistema (abas **Tela**, **Mouse** e **Sistema**).
 
-- **Tela**: seleção de tema (Aurora, Claro, Floresta) e brilho.
+- **Tela**: brilho da tela.
 - **Mouse**: sensibilidade (1x a 4x, padrão 3x).
 - **Sistema**: botões **Reiniciar** e **Desligar** e informações (Codinome, Versão/Compilação, Arquitetura x86_64, Sistema de arquivos em RAM, Memória utilizada).
 

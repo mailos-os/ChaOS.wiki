@@ -3,7 +3,7 @@
 A interface gráfica do ChaOS roda no framebuffer VBE (32 bits) com buffer duplo: a cena é desenhada no buffer traseiro e apresentada na tela (inteira ou por região).
 
 ## Área de trabalho
-- Papel de parede gerado pelo tema (gradiente + brilho de aurora + estrelas), mantido em cache.
+- Papel de parede gerado pelo tema (gradiente + brilho suave + estrelas), mantido em cache.
 - Ícones de todos os aplicativos registrados, exibidos na área de trabalho (sem botão de Menu).
 - Cada ícone abre o aplicativo correspondente.
 
@@ -31,9 +31,9 @@ A interface gráfica do ChaOS roda no framebuffer VBE (32 bits) com buffer duplo
 - Cursor de software (seta) desenhado sobre a cena.
 - Fundo sob o cursor salvo/restaurado para atualização parcial (sem redesenhar a tela inteira a cada movimento).
 
-## Temas
-- Três temas: **Aurora** (padrão), **Claro** e **Floresta**.
-- A troca de tema atualiza toda a interface (papel de parede, janelas, barra, aplicativos).
+## Tema
+- Tema padrão: **Floresta** (verdes profundos com destaque verde-menta).
+- O tema define as cores da interface (papel de parede, janelas, barra, aplicativos).
 - O tema padrão vem de `configuracao/identidade.json` (gerado em build).
 
 ## Gráficos e texto
