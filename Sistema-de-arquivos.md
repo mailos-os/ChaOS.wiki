@@ -27,9 +27,10 @@ O ChaOS usa o **MAFS** (Mailos File System), um sistema de arquivos próprio, ac
 Ao iniciar, o VFS cria:
 - `/usuario`
 - `/usuario/notas`
-- `/boot.bin` (texto informativo do boot)
+- `/chaos-arranque.mailos` (texto informativo do arranque)
 - `/boot.catalog` (texto informativo do catálogo El Torito)
-- `/nucleo.bin` (texto informativo do núcleo)
+- `/chaos-nucleo.mailos` (texto informativo do núcleo)
+- `/chaos-interface.mailos` (texto informativo do espaço do usuário/interface)
 
 ## Operações (VFS/MAFS)
 

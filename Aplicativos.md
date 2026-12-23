@@ -5,7 +5,7 @@ Os aplicativos ficam em `kernel/ui/apps/` e são registrados em `kernel/ui/apps/
 ## Arquivos
 Explorador do sistema de arquivos (MAFS).
 
-- Mostra os arquivos reais da ISO (`boot.bin`, `boot.catalog`, `nucleo.bin`) e a pasta `/usuario`.
+- Mostra os arquivos reais da ISO (`chaos-arranque.mailos`, `boot.catalog`, `chaos-nucleo.mailos`, `chaos-interface.mailos`) e a pasta `/usuario`.
 - Navegação por duplo clique em pastas/arquivos; clicar na barra de caminho sobe um nível.
 - Botão **Voltar** (não aparece na raiz).
 - A partir de `/usuario`: **Nova pasta**; com um item selecionado: **Renomear**, **Mover**, **Excluir**.

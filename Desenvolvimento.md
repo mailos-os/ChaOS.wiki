@@ -10,19 +10,20 @@
 ## Compilação
 
 ```bash
+make usuario  # apenas o espaço do usuário (build/usuario/init.bin)
 make nucleo   # apenas o núcleo (build/nucleo.bin)
 make iso      # ISO inicializável (ChaOS-Mailos-v0.1.iso na raiz)
-make tudo     # compila e gera a ISO
+make tudo     # compila tudo e gera a ISO
 make limpar   # remove build/ e a ISO
 ```
 
-Fluxo:
+Fluxo (3 pilares):
 1. `ferramentas/gerar_tema.py` gera `build/tema_gerado.h` a partir de `configuracao/identidade.json`.
-2. Fontes C/ASM de `kernel/` são compiladas em `build/`.
-3. O núcleo é ligado em `0x100000` (`kernel/ligacao.ld`) e convertido para binário plano.
-4. `ferramentas/carimbar_cabecalho.py` grava o tamanho no cabeçalho.
-5. Estágio 1 e 2 do boot são montados com `nasm`.
-6. `xorriso` gera a ISO El Torito.
+2. **Espaço do usuário** (`usuario/`): compilado e ligado separadamente em `0x400000` (`usuario/link.ld`), gerando `build/usuario/init.bin` (carimbado com assinatura `CUSI`).
+3. **Núcleo** (`kernel/`): compilado em `build/`, ligado em `0x100000` (`kernel/ligacao.ld`) e convertido para binário plano (sem embutir o espaço do usuário).
+4. `ferramentas/carimbar_cabecalho.py` grava o tamanho no cabeçalho do núcleo.
+5. **Bootloader**: estágio 1 e 2 montados com `nasm`.
+6. `xorriso` gera a ISO El Torito com os arquivos separados: `chaos-arranque.mailos` (boot), `chaos-nucleo.mailos` (núcleo) e `chaos-interface.mailos` (espaço do usuário).
 
 ## Execução
 
@@ -31,7 +32,7 @@ Fluxo:
 ```
 
 - Com ambiente gráfico abre a janela do QEMU; sem janela usa `-display none` e mostra a saída serial.
-- No VS Code: **Ctrl+Shift+B**.
+- No VS Code: **Ctrl+Shift+B** (reconstrói do zero, gera a ISO e abre o QEMU).
 
 ## Depuração
 
@@ -51,9 +52,11 @@ python3 ferramentas/testar_interface.py
 
 Inicia o QEMU sem janela, injeta mouse/teclado via QMP e salva capturas em `build/capturas/`.
 
-## Criar um aplicativo
+## Criar um aplicativo (espaço do usuário)
 
-1. Criar `kernel/ui/apps/meu_app.c` implementando `aplicativo_t` (id, nome, descricao, icone, iniciar, desenhar, evento).
-2. Declarar em `kernel/ui/apps/apps.h`.
-3. Registrar em `kernel/ui/apps/registro.c`.
-4. Recompilar.
+1. Criar `usuario/ui/apps/meu_app.c` implementando `aplicativo_t` (id, nome, descricao, icone, iniciar, desenhar, evento).
+2. Declarar em `usuario/ui/apps/apps.h`.
+3. Registrar em `usuario/ui/apps/registro.c`.
+4. Recompilar (`make`).
+
+> Os apps rodam no espaço do usuário e acessam o núcleo apenas por syscalls (através dos shims em `usuario/`).
